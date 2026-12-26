@@ -65,7 +65,7 @@ export default function VisualEditor(){
     <h2 className="px-1 text-lg font-black">Click page OR edit input</h2>
     <p className="px-1 pb-3 text-sm text-slate-500">Every input already contains current live/draft content. Orange outline = area you are editing.</p>
     {FIELDS.map(([key,label,type])=>(
-     <div key={key} id={"field-"+key} onClick={()=>setActive(key)} className={"mb-3 rounded-2xl border-2 p-3 transition "+(active===key?"border-amber-500 bg-amber-50 shadow":"border-slate-100 bg-slate-50")}>
+     <div key={key} id={"field-"+key} onClick={()=>setActive(key)} className={"mb-3 rounded-2xl border-2 p-3 transition "+(active===key?"border-amber-500 bg-white shadow":"border-slate-100 bg-slate-50")}>
       <label className="text-xs font-black tracking-widest text-[#15803d]">{label.toUpperCase()}{active===key?"  ? EDITING THIS AREA":""}</label>
       {type==="image" ? <>
        {home[key]&&<img src={home[key]} alt="" className="mt-2 h-32 w-full rounded-xl object-cover"/>}

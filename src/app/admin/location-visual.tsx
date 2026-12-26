@@ -175,7 +175,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
    <button key={k} onClick={()=>{setPage(k);setSel("")}} className={"rounded-full px-4 py-2 font-black "+(page===k?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>{PAGES[k][0]}</button>)}
    <button onClick={()=>setDevice("desktop")} className={"rounded-full px-4 py-2 font-black "+(device==="desktop"?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>Desktop</button><button onClick={()=>setDevice("mobile")} className={"rounded-full px-4 py-2 font-black "+(device==="mobile"?"bg-[#14532d] text-white":"bg-emerald-50 text-[#14532d]")}>Mobile Preview</button><button onClick={()=>setReload(reload+1)} className="rounded-full bg-slate-800 px-4 py-2 font-black text-white">Reload Preview</button></div>
   <div className="mt-3 flex flex-wrap gap-2">{blocks.map((b:string)=>
-   <button key={b} onClick={()=>setSel(b)} className={"rounded-full px-3 py-1 text-sm font-black "+(sel===b?"bg-amber-500 text-white":"bg-slate-100 text-slate-700")}>{LABELS[b]||b}{getVal("hidden",b)==="yes"?" (removed)":""}</button>)}</div>
+   <button key={b} onClick={()=>setSel(b)} className={"rounded-full px-3 py-1 text-sm font-black "+(sel===b?"bg-white0 text-white":"bg-slate-100 text-slate-700")}>{LABELS[b]||b}{getVal("hidden",b)==="yes"?" (removed)":""}</button>)}</div>
   {sel&&<div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-emerald-50 p-3">
    <b className="mr-2 text-[#14532d]">Selected: {isSmall?sel.split("#").slice(2).join(" "):(LABELS[sel]||sel)}</b>
    {!isSmall&&<><select value={getVal("shape",sel)||"rounded"} onChange={e=>setProp("shape",sel,e.target.value)} className={selCls}>
