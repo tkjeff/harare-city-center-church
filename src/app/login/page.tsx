@@ -1,5 +1,5 @@
 "use client";import {useState,useEffect} from "react";
-export default function Login(){const [f,setF]=useState({name:"",email:"",password:""});const [cfg,setCfg]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCfg(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
+export default function Login(){const [f,setF]=useState({name:"",email:"",password:"",setupCode:""});const [cfg,setCfg]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCfg(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
 async function go(){if(mode==="register"&&!f.name.trim())return setM("Please enter your full name");if(!f.email.includes("@"))return setM("Please enter a valid email address");if(f.password.length<6)return setM("Password must be at least 6 characters");
 setBusy(true);setM("Please wait...");
 try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...f,action:mode})});
@@ -30,6 +30,8 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 
 {mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Full Name</span>
 <input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="Your full name" className={inp}/></label>}
+{mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Master Setup Code</span>
+<input value={f.setupCode} onChange={e=>setF({...f,setupCode:e.target.value})} placeholder="Only needed if Master already exists" className={inp}/></label>}
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.emailLabel||"Email Address"}</span>
 <input type="email" value={f.email} onChange={e=>setF({...f,email:e.target.value})} placeholder={cfg.emailPlaceholder||"you@example.com"} className={inp}/></label>
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.passwordLabel||"Password"}</span>
