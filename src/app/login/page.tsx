@@ -28,6 +28,8 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 
 <div className="mt-7 space-y-5">
 
+{mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Full Name</span>
+<input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="Your full name" className={inp}/></label>}
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.emailLabel||"Email Address"}</span>
 <input type="email" value={f.email} onChange={e=>setF({...f,email:e.target.value})} placeholder={cfg.emailPlaceholder||"you@example.com"} className={inp}/></label>
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.passwordLabel||"Password"}</span>
@@ -36,8 +38,9 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 </div>
 
 <p className="mt-5 min-h-6 text-center font-extrabold text-[#b45309]">{m}</p>
-<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?(cfg.loginBusy||"Please wait..."):(cfg.loginButton||"Login to Dashboard")}</button>
-<p className="mt-6 text-center leading-relaxed text-[#14532d]">{cfg.loginNeedAccess||"Need access? Ask church Admin to add you in Dashboard Users."}</p>
+<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":mode==="register"?"Create Master Account":(cfg.loginButton||"Login to Dashboard")}</button>
+<button type="button" onClick={()=>{setMode(mode==="login"?"register":"login");setM("")}} className="mt-6 w-full cursor-pointer text-center font-black text-[#b45309] underline">{mode==="login"?"First time? Create Master Account":"Already have account? Login"}</button>
+<p className="mt-3 text-center leading-relaxed text-[#14532d]">First registered account becomes Master. After that registration closes.</p>
 <p className="mt-6 border-t border-emerald-100 pt-5 text-center text-sm font-bold text-[#2c4a63]">{cfg.loginSecure||"Secure admin access for authorised Harare City Center communication team members."}</p>
 </div></section></main>}
 
