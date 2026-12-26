@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import CmsPage from "../cms-page";import {Arr} from "../cms-intro";
 export default function Page(){return <CmsPage k="page_about" def={{kicker:"ABOUT US",title:"About Harare City Center SDA",intro:"A Seventh-day Adventist family in Harare City Center, Harare, growing in faith, living in hope, sharing Gods love.",heroImage:"/church.jpg",body:"Our Mission\n\nTo make disciples of Jesus Christ who live as His loving witnesses and proclaim to all people the everlasting gospel of the Three Angels Messages in preparation for His soon return.\n\nOur Vision\n\nIn harmony with Bible revelation, Seventh-day Adventists see as the climax of Gods plan the restoration of all His creation to full harmony with His perfect will and righteousness.\n\nJoin us every Sabbath for Bible study, worship, fellowship and mission in the community."}}>
 <section className="mx-auto grid max-w-[1200px] gap-6 px-6 pb-20 md:grid-cols-3">

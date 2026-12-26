@@ -1,4 +1,4 @@
-﻿"use client";import {useState,useEffect} from "react";
+"use client";import {useState,useEffect} from "react";
 export default function Login(){const [f,setF]=useState({name:"",email:"",password:""});const [cfg,setCfg]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCfg(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
 async function go(){if(mode==="register"&&!f.name.trim())return setM("Please enter your full name");if(!f.email.includes("@"))return setM("Please enter a valid email address");if(f.password.length<6)return setM("Password must be at least 6 characters");
 setBusy(true);setM("Please wait...");

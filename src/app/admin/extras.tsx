@@ -1,4 +1,4 @@
-﻿"use client";import AllBlocks from "./all-blocks";
+"use client";import AllBlocks from "./all-blocks";
 import {useState} from "react";
 import MediaUpload from "./upload";import LocationVisual from "./location-visual";
 export default function Extras({d,tab,save}:any){

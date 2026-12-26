@@ -1,4 +1,4 @@
-﻿import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
+import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
 import CmsItems from "../cms-items";
 const cats:any[]=[
 ["Nurture and Discipleship","Growing believers of every age into mature followers of Jesus.",[

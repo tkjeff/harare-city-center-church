@@ -1,4 +1,4 @@
-﻿import {init,sql} from "@/lib/cms";
+import {init,sql} from "@/lib/cms";
 const KB:{k:string[];a:string}[]=[
 {k:["sabbath","saturday","seventh day","7th day","rest day"],a:"Seventh-day Adventists keep Saturday, the seventh day, as Sabbath because God rested on it at Creation (Genesis 2:2-3), wrote it in the Ten Commandments (Exodus 20:8-11), and Jesus and the apostles worshipped on it (Luke 4:16, Acts 17:2). Sabbath is not a burden or a way to earn salvation. It is a gift of rest, worship, family time and trust that God provides. We avoid ordinary work and buying and selling, and use the day for church, Bible study, nature, visiting the sick and helping others. Read more: /beliefs"},
 {k:["sunday","changed the day","who changed"],a:"Adventists respect sincere Sunday worshippers, but we find no Bible command changing Sabbath from Saturday to Sunday. The change developed gradually in church history centuries after the apostles, influenced by tradition and civil law. Because the fourth commandment says remember the seventh day, we follow the Bible pattern of Jesus. The issue is obedience and loyalty to God, not judging other Christians. Read more: /beliefs"},

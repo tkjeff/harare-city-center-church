@@ -1,4 +1,4 @@
-﻿import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
+import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
 import CmsItems from "../cms-items";
 const events:any[]=[
 ["Impact Zimbabwe 2027","Evangelism","/impact-zim.jpg","2027 - Zimbabwe wide","The Southern Africa-Indian Ocean Division flagship campaign comes to Zimbabwe. Over 35,000 attended the launch, with more than 12,000 preaching sites planned nationwide and Harare City Center of them in Harare City Center territory. Every church, school and ministry joins with a mission component."],

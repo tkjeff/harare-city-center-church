@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useEffect,useState} from "react";
 const def={title:"Plan Your Visit",intro:"You are welcome exactly as you are. Come for Sabbath School, stay for worship, leave as family.",heroImage:"/hero1.jpg",sabbathSchool:"Saturdays 9:00 AM",divine:"Saturdays 11:00 AM",prayerMeeting:"Wednesdays 6:00 PM",address:"Harare City Center, Harare, Zimbabwe",mapQuery:"Harare City Center Harare Zimbabwe"};
 export default function Visit(){const [v,setV]=useState<any>(def);

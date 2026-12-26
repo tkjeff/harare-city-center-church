@@ -1,4 +1,4 @@
-﻿import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
+import {Txt} from "../cms-intro";import {init,sql} from "@/lib/cms";export const dynamic="force-dynamic";
 import SermonTools from "../sermon-tools";
 import CmsItems from "../cms-items";
 const sermons:any[]=[

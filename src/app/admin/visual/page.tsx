@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useEffect,useRef,useState} from "react";
 const FIELDS=[
  ["heroTitle","Hero Title","text"],["heroSubtitle","Hero Subtitle","area"],

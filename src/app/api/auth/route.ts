@@ -1,4 +1,4 @@
-﻿import {init,sql,hash,sign} from "@/lib/cms";
+import {init,sql,hash,sign} from "@/lib/cms";
 export async function POST(req:Request){await init();const b=await req.json();const s=sql();
 if(b.action==="register"){const c=await s`SELECT COUNT(*)::int n FROM users`;if(c[0].n>0)return Response.json({error:"Registration closed. Ask church Admin to create your account."},{status:403});const role="admin";
 try{const r=await s`INSERT INTO users(name,email,password,role) VALUES(${b.name},${b.email.toLowerCase()},${hash(b.password)},${role}) RETURNING id,role`;

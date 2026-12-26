@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useEffect,useState} from "react";
 export function useSettings(){const [s,setS]=useState<any>({});
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);return s}

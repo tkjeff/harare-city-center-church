@@ -1,4 +1,4 @@
-﻿import {neon} from "@neondatabase/serverless";
+import {neon} from "@neondatabase/serverless";
 import crypto from "crypto";
 export const sql=()=>neon(process.env.DATABASE_URL!);
 export async function init(){const s=sql();

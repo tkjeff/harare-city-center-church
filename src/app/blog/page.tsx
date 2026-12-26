@@ -1,4 +1,4 @@
-﻿import {Txt} from "../cms-intro";
+import {Txt} from "../cms-intro";
 import CmsItems from "../cms-items";
 const news:any[]=[
 ["Adventist Church in Zimbabwe Wins National Data Protection Award","Harare City Center News","15 December 2026 - Harare","/sermon-worship.jpg","The Seventh-day Adventist Church in Zimbabwe received a national award from POTRAZ for having the highest number of certified data protection officers and licences among religious organisations in the country, with 11 certified officers. Harare City Center is leading the church into responsible digital ministry."],

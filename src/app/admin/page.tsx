@@ -1,4 +1,4 @@
-﻿"use client";import SaveFeedback from "./save-feedback";
+"use client";import SaveFeedback from "./save-feedback";
 import {useEffect,useState} from "react";
 import Managers from "./managers";
 import MediaUpload from "./upload";

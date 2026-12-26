@@ -1,4 +1,4 @@
-﻿import CmsIntro from "../cms-intro";
+import CmsIntro from "../cms-intro";
 const groups:any[]=[
 ["God",[["Holy Scriptures","The Bible, Old and New Testaments, is the inspired Word of God and our only rule of faith and practice.","2 Timothy 3:16"],["The Trinity","One God: Father, Son and Holy Spirit, three co-eternal Persons united in love and purpose.","Matthew 28:19"],["God the Father","Creator, Source, Sustainer and Sovereign of all creation, just, merciful and full of love.","Genesis 1:1"],["God the Son","Jesus Christ, fully God and fully human, lived, died and rose again to save us.","John 1:14"],["God the Holy Spirit","The Spirit convicts, regenerates, guides into truth and empowers the church for mission.","John 16:13"]]],
 ["Humanity",[["Creation","God created heaven, earth and all life in six literal days and rested on the seventh.","Genesis 1-2"],["Nature of Humanity","Humans were made in Gods image, body, mind and spirit together as one whole person.","Genesis 1:27"],["The Great Controversy","All humanity is involved in a conflict between Christ and Satan over Gods character and law.","Revelation 12:7"]]],

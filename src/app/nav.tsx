@@ -1,4 +1,4 @@
-﻿"use client";import {usePathname} from "next/navigation";import {useState} from "react";import {useSettings} from "./site-settings";
+"use client";import {usePathname} from "next/navigation";import {useState} from "react";import {useSettings} from "./site-settings";
 const DEF=[["About Us","/churches"],["Plan Your Visit","/visit"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Leadership","/leadership"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Giving","/giving"],["Prayer","/prayer"],["Contact","/contact"]];
 export default function Nav(){const s=useSettings();const path=usePathname();const [open,setOpen]=useState(false);
 const links=s.menuLinks?String(s.menuLinks).split("\n").map((l:string)=>l.split("|").map(x=>x.trim())).filter((l:any)=>l[0]&&l[1]):DEF;

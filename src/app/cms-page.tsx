@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useEffect,useState} from "react";
 export default function CmsPage({k,def,children}:any){const [v,setV]=useState<any>(def);
 useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>{const c=j.content?.find((x:any)=>x.key===k)?.value;if(c)setV({...def,...c})}).catch(()=>{})},[k]);
