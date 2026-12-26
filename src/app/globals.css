@@ -138,3 +138,14 @@ footer [class*="rounded-3xl"],footer [class*="rounded-2xl"]{
 .hero-bg-motion{animation:heroDrift 18s ease-in-out infinite alternate;will-change:transform}
 @keyframes heroDrift{from{transform:scale(1.05) translateX(1.8%)}to{transform:scale(1.17) translateX(-2.6%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg-motion{animation:none}}
+
+/* ===== CITY CENTER STYLE navy gold glass ===== */
+body{background:#061633!important;color:#eaf0ff!important}
+header{background:linear-gradient(to bottom,rgba(6,22,51,.94),rgba(6,22,51,.75))!important;color:white!important;border-bottom:1px solid rgba(201,164,92,.35)}
+header a,header b{color:white!important}header small{color:#c9a45c!important}
+main{background:linear-gradient(180deg,#081c3a,#061633)!important;color:#eaf0ff!important}
+main .bg-white{background:rgba(255,255,255,.96)!important;color:#0a1f44!important;border:1px solid rgba(201,164,92,.45)}
+main .text-\[\#14532d\],main .text-\[\#052e16\]{color:#0a1f44!important}
+main section:first-child .text-\[\#14532d\]{color:white!important}
+footer{background:#040f24!important;border-top:1px solid rgba(201,164,92,.4)}
+.glass{background:rgba(10,31,68,.55)!important;border:1px solid rgba(201,164,92,.35)!important;backdrop-filter:blur(14px);color:white}

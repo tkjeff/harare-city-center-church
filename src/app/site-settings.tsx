@@ -5,7 +5,7 @@ useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setS(j.content?.fi
 const cleanName=(v:any)=>{const t=String(v||"").replace(/\?entity-.*?\?canonical_name=.*?\?/g,"Seventh-day Adventist Church").replace(/[?]/g,"").trim();return t||"Seventh-day Adventist Church"};
 export function HeaderBrand(){const s=useSettings();return <a href="/" className="flex items-center gap-3">
 <img src={s.logo||"/logo.webp"} alt="Church logo" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
-<span className="leading-tight"><b style={{color:s.primaryColor||"#15803d"}} className="block text-lg">{cleanName(s.churchName)}</b>
+<span className="leading-tight"><b style={{color:s.primaryColor||"#c9a45c"}} className="block text-lg">{cleanName(s.churchName)}</b>
 <small className="font-bold text-slate-500">{s.tagline||"Harare City Center SDA Church"}</small></span></a>}
 export function FooterInfo(){const s=useSettings();return <>
 <div><div className="flex items-center gap-3"><img src={s.logo||"/logo.webp"} alt="" style={{width:Number(s.logoSize||56),height:Number(s.logoSize||56)}} className="object-contain"/>
@@ -15,11 +15,11 @@ export function FooterInfo(){const s=useSettings();return <>
 <div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"Harare City Center, Harare, Zimbabwe",s.phone,s.email||"harare-city-centersda@example.com"].filter(Boolean).join("\n")}</p>
 {s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#22c55e] px-6 py-3 font-black text-[#052e16]">WhatsApp Church</a>}</div></>}
 
-export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:s.darkColor||"#052e16"}} className="text-emerald-100">{children}</footer>}
+export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:s.darkColor||"#061633"}} className="text-emerald-100">{children}</footer>}
 
 export function DesignVars(){const s=useSettings();useEffect(()=>{const r=document.documentElement.style;
-r.setProperty("--primary",s.primaryColor||"#15803d");r.setProperty("--dark",s.darkColor||"#052e16");
-r.setProperty("--accent",s.accentColor||"#22c55e");r.setProperty("--light",s.lightColor||"#f0fdf4");
+r.setProperty("--primary",s.primaryColor||"#c9a45c");r.setProperty("--dark",s.darkColor||"#061633");
+r.setProperty("--accent",s.accentColor||"#c9a45c");r.setProperty("--light",s.lightColor||"#0a1f44");
 r.setProperty("--heading-font",s.headingFont||"Georgia");r.setProperty("--body-font",s.bodyFont||"Arial");
 r.setProperty("--btn-radius",(s.buttonRadius||999)+"px");r.setProperty("--card-radius",(s.cardRadius||24)+"px");r.setProperty("--image-radius",(s.imageRadius||28)+"px");r.setProperty("--input-radius",(s.inputRadius||12)+"px");r.setProperty("--shadow",(s.shadowStrength||14)+"px")},[s]);return null}
 
