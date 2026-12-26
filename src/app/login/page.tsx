@@ -41,8 +41,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 
 <p className="mt-5 min-h-6 text-center font-extrabold text-[#b45309]">{m}</p>
 <button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":mode==="register"?"Create Master Account":(cfg.loginButton||"Login to Dashboard")}</button>
-<button type="button" onClick={()=>{setMode(mode==="login"?"register":"login");setM("")}} className="mt-6 w-full cursor-pointer text-center font-black text-[#b45309] underline">{mode==="login"?"First time? Create Master Account":"Already have account? Login"}</button>
-<p className="mt-3 text-center leading-relaxed text-[#14532d]">First registered account becomes Master. After that registration closes.</p>
+<p className="mt-3 text-center leading-relaxed text-[#14532d]">Need access? Ask church Admin to add you in Dashboard Users.</p>
 <p className="mt-6 border-t border-emerald-100 pt-5 text-center text-sm font-bold text-[#2c4a63]">{cfg.loginSecure||"Secure admin access for authorised Harare City Center communication team members."}</p>
 </div></section></main>}
 
