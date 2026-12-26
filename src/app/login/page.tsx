@@ -1,6 +1,6 @@
 "use client";import {useState,useEffect} from "react";
 export default function Login(){const [f,setF]=useState({name:"",email:"",password:"",setupCode:""});const [cfg,setCfg]=useState<any>({});useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setCfg(j.content?.find((x:any)=>x.key==="settings")?.value||{})).catch(()=>{})},[]);const [m,setM]=useState("");const [mode,setMode]=useState("login");const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);
-async function go(){if(mode==="register"&&!f.name.trim())return setM("Please enter your full name");if(!f.email.includes("@"))return setM("Please enter a valid email address");if(f.password.length<6)return setM("Password must be at least 6 characters");
+async function go(){if(!f.email.includes("@"))return setM("Please enter a valid email address");if(f.password.length<6)return setM("Password must be at least 6 characters");
 setBusy(true);setM("Please wait...");
 try{const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...f,action:mode})});
 const d=await r.json().catch(()=>({error:"Server error "+r.status}));
@@ -28,10 +28,6 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 
 <div className="mt-7 space-y-5">
 
-{mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Full Name</span>
-<input value={f.name} onChange={e=>setF({...f,name:e.target.value})} placeholder="Your full name" className={inp}/></label>}
-{mode==="register"&&<label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">Master Setup Code</span>
-<input value={f.setupCode} onChange={e=>setF({...f,setupCode:e.target.value})} placeholder="Only needed if Master already exists" className={inp}/></label>}
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.emailLabel||"Email Address"}</span>
 <input type="email" value={f.email} onChange={e=>setF({...f,email:e.target.value})} placeholder={cfg.emailPlaceholder||"you@example.com"} className={inp}/></label>
 <label className="block"><span className="mb-2 block font-extrabold text-[#064e2b]">{cfg.passwordLabel||"Password"}</span>
@@ -40,7 +36,7 @@ return <main className="relative z-50 grid min-h-[calc(100vh-80px)] lg:grid-cols
 </div>
 
 <p className="mt-5 min-h-6 text-center font-extrabold text-[#b45309]">{m}</p>
-<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":mode==="register"?"Create Master Account":(cfg.loginButton||"Login to Dashboard")}</button>
+<button type="button" disabled={busy} onClick={go} className="mt-2 w-full cursor-pointer rounded-full bg-gradient-to-r from-[#15803d] to-[#16a34a] py-4 text-lg font-black text-white shadow-lg transition hover:-translate-y-0.5 disabled:opacity-60">{busy?"Please wait...":(cfg.loginButton||"Login to Dashboard")}</button>
 <p className="mt-3 text-center leading-relaxed text-[#14532d]">Need access? Ask church Admin to add you in Dashboard Users.</p>
 <p className="mt-6 border-t border-emerald-100 pt-5 text-center text-sm font-bold text-[#2c4a63]">{cfg.loginSecure||"Secure admin access for authorised Harare City Center communication team members."}</p>
 </div></section></main>}
