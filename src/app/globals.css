@@ -45,3 +45,9 @@ main section{animation:fadeup .9s ease both}
 /* NAV BOXES WHITE GOLD */
 header nav a,header nav button{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important}
 header nav a[aria-current="page"]{background:#c9a45c!important;color:#061633!important}
+
+/* NAV LABELS VISIBLE + DROPDOWN ON TOP */
+header{z-index:100!important}
+header nav a[href],header nav button{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important}
+header nav a[href][aria-current="page"]{background:#c9a45c!important;color:#061633!important}
+header nav>div{z-index:999!important}
