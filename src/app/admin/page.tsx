@@ -15,7 +15,7 @@ if(!d)return <main className="min-h-screen bg-[#ffffff] p-10 text-[#0a1f44]"><h1
 const drafts=(d.events||[]).filter((x:any)=>x.status==="draft").length+(d.posts||[]).filter((x:any)=>x.status==="draft").length+(d.content||[]).some((c:any)=>c.key.endsWith("_draft"))?1:0;
 const stats=[["Events",(d.events||[]).length],["News Stories",(d.posts||[]).length],["Prayer Requests",(d.prayers||[]).length],["Users",(d.users||[]).length],["Drafts Waiting",drafts],["Sermons",(d.sermons||[]).length]];
 const field=(k:string,label:string,area=false)=><label className="block"><span className="text-sm font-black text-[#0a1f44]">{label}</span>{area?<textarea rows={4} value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-amber-200 bg-white p-3 text-slate-800"/>:<input value={home[k]||""} onChange={e=>setHome({...home,[k]:e.target.value})} className="mt-1 w-full rounded-xl border border-amber-200 bg-white p-3 text-slate-800"/>}</label>;
-return <main className="min-h-screen bg-[#ffffff] text-slate-800 lg:flex">
+return <main className="admin-shell min-h-screen w-full max-w-full overflow-x-hidden bg-[#ffffff] text-slate-800 lg:flex">
 <div className="sticky top-0 z-[80] flex items-center gap-3 bg-[#0a1f44] p-4 text-white lg:hidden">
 <button onClick={()=>setMenuOpen(true)} className="rounded-xl bg-[#c9a45c] px-4 py-3 font-black text-[#061633]">? Options</button>
 <b className="truncate text-lg">{tab}</b></div>
@@ -28,7 +28,7 @@ return <main className="min-h-screen bg-[#ffffff] text-slate-800 lg:flex">
 <nav className="mt-6 grid gap-2">{tabs.filter(t=>d.me?.role==="master"||!["Settings","Bot","Location Setting"].includes(t)).map(t=><button key={t} onClick={()=>{setTab(t);setMenuOpen(false)}} className={"whitespace-nowrap rounded-xl px-4 py-3 text-left font-bold "+(tab===t?"bg-white text-[#0a1f44]":"bg-white/10 text-white hover:bg-white/20")}>{t}</button>)}</nav>
 <button onClick={async()=>{await save({type:"logout"},"Logged out");location.href="/login"}} className="mt-6 w-full rounded-xl bg-red-600 px-4 py-3 font-black text-white">Logout</button>
 </aside>
-<section className="min-w-0 flex-1 p-5 md:p-8">
+<section className="min-w-0 w-full max-w-full flex-1 overflow-x-hidden p-4 md:p-8">
 <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-4xl font-black text-[#0a1f44]">{tab}</h2><p className="text-slate-600">Draft first. Preview. Then publish live.</p></div>
 {drafts>0&&<span className="rounded-full bg-amber-100 px-4 py-2 font-black text-amber-800">{drafts} draft waiting</span>}</div>
 {msg&&<p className="mt-4 rounded-xl bg-amber-100 p-4 font-bold text-[#0a1f44]">{msg}</p>}
