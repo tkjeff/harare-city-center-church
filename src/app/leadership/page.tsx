@@ -1,27 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-const L=(name:string,role:string,desc:string,image:string,level:string)=>({name,role,desc,image,level});
-const def={title:"Church Leadership",intro:"Christ is Head of the church. Pastor, elders, officers and department leaders serve together in order, accountability and mission.",heroImage:"/preaching.jpg",leaders:[
-L("","Church Pastor","Spiritual oversight, preaching, pastoral care, baptism, mission direction.","/sermon-pastor.jpg","pastor"),
-L("","Head Elder","Supports pastor, worship leadership, member shepherding.","/preaching.jpg","top"),
-L("","Church Elders","Prayer, visitation, Sabbath worship, spiritual nurture.","/praying.jpg","top"),
-L("","Church Board","Planning, decisions, finance oversight, mission coordination.","/church.jpg","top"),
-L("","Church Clerk","Membership, records, announcements, board minutes.","/bible-study.jpg","officer"),
-L("","Treasurer","Tithe, offerings, budget, financial reporting.","/hero.jpg","officer"),
-L("","Head Deacon","Church property, ushering, welfare, ordinances support.","/event-pathfinder.jpg","officer"),
-L("","Head Deaconess","Communion preparation, hospitality, member care.","/choir.jpg","officer"),
-L("","Sabbath School Superintendent","Classes, lesson study, mission offering.","/bible-study.jpg","department"),
-L("","Personal Ministries","Evangelism, Bible studies, outreach.","/impact-zim.jpg","department"),
-L("","Youth Leader","Pathfinders, Master Guides, Adventurers.","/event-pathfinder.jpg","department"),
-L("","Childrens Ministries","Children Sabbath School and VBS.","/sermon-youth.jpg","department"),
-L("","Womens Ministries","Women prayer, family, health, mission.","/choir.jpg","department"),
-L("","Mens Ministries","Men fellowship, leadership, service.","/preaching.jpg","department"),
-L("","Family Ministries","Marriage, parenting, family worship.","/praying.jpg","department"),
-L("","Health Ministries","Health talks, screening, wholistic living.","/church.jpg","department"),
-L("","Music Ministry","Choir, praise team, special music.","/sermon-choir.jpg","department"),
-L("","Communication","Announcements, media, website, social pages.","/sermon-worship.jpg","department"),
-L("","Community Services","Welfare, Dorcas, disaster response.","/hero.jpg","department"),
-L("","Stewardship","Tithe education, giving, faithfulness.","/praying.jpg","department")]};
+import {LEAD_DEF as def} from "../leadership-defaults";
 function Card({x,main=false}:any){return <article className={"mx-auto w-full max-w-sm overflow-hidden rounded-3xl text-center shadow-sm ring-1 "+(main?"bg-[#0a1f44] text-white ring-amber-900":"bg-white ring-amber-100")}>
 <img src={x.image||"/church.jpg"} alt={x.role} className="h-44 w-full object-cover"/><div className="p-6">
 <p className={"text-xs font-black tracking-[.25em] "+(main?"text-amber-300":"text-[#c9a45c]")}>{x.role.toUpperCase()}</p>
@@ -41,6 +20,7 @@ return <main className="bg-[#ffffff] text-[#061633]">
 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{by("officer").map((x:any,i:number)=><Card key={i} x={x}/>)}</div><Line/>
 <h3 className="text-center text-4xl font-normal text-[#081c3a]">Department Leaders</h3>
 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{by("department").map((x:any,i:number)=><Card key={i} x={x}/>)}</div>
+{[["pastoral","Pastoral and Conference Positions"],["conference","Conference, Union and Division"],["institutional","Institutional and Ministry Careers"]].map(([lv,t]:any)=><div key={lv}><Line/><h3 className="text-center text-4xl font-normal text-[#081c3a]">{t}</h3><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{by(lv).map((x:any,i:number)=><Card key={i} x={x}/>)}</div></div>)}
 <div className="mx-auto mt-16 max-w-3xl rounded-3xl bg-[#0a1f44] p-9 text-center text-white"><h3 className="text-4xl font-black">Need Pastoral Help?</h3>
 <p className="mt-3 text-amber-100">Request prayer, Bible study, visitation or speak to an elder.</p>
 <div className="mt-6 flex flex-wrap justify-center gap-3"><a href="/prayer" className="rounded-full bg-white px-7 py-3.5 font-black text-[#0a1f44]">Request Prayer</a>
