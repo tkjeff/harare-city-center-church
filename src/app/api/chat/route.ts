@@ -86,7 +86,7 @@ s`SELECT title,preacher,date,scripture,description,link FROM sermons WHERE statu
 s`SELECT name,leader,meeting,description FROM ministries WHERE status='published' ORDER BY id DESC LIMIT 30`]);
 const pages:any={};for(const c of content as any[])pages[c.key]=clean(c.value);
 return JSON.stringify({websitePagesAndSettings:pages,events:clean(events),news:clean(posts),sermons:clean(sermons),ministries:clean(ministries),
-fixedPages:{visit:"/visit service times map directions",leadership:"/leadership pastor elders officers departments",giving:"/giving tithe offerings EcoCash bank projects",beliefs:"/beliefs 28 fundamental beliefs",prayer:"/prayer",contact:"/contact",events:"/events",sermons:"/resources",news:"/blog",ministries:"/departments"}}).slice(0,18000)
+fixedPages:{visit:"/visit service times map directions",leadership:"/leadership pastor elders officers departments",giving:"/giving tithe offerings EcoCash bank projects",beliefs:"/beliefs 28 fundamental beliefs",prayer:"/prayer",contact:"/contact",events:"/events",sermons:"/resources",news:"/blog",ministries:"/departments",centerOfHope:"/center-of-hope weekday prayer counselling youth employment skills Scripture Union mentorship community help women families health school support recovery open to everyone"}}).slice(0,18000)
 }catch{return "{}"}}
 async function askAI(message:string,context:string,kb:string){
 const prompt=`You are Adventist Assistant, real AI assistant for Harare City Center SDA Church, Harare.
@@ -104,7 +104,15 @@ for(const model of ["gemini-2.5-flash","gemini-2.0-flash"]){try{
 const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${process.env.GEMINI_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.4,maxOutputTokens:700}})});
 const d=await r.json();const t=d.candidates?.[0]?.content?.parts?.[0]?.text;if(t)return t}catch{}}
 return "";}
-KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();
+KB.unshift(
+{k:["center of hope","centre of hope","centerofhope","what is center","hope center","hope centre"],a:"Center of Hope is the community ministry of Harare City Center SDA Church (HCCC). On Sabbath we worship together, during the week Center of Hope keeps the church open for the community: weekday prayer room, counselling, youth employment and skills help, Scripture Union and Bible study, youth mentorship, community help with food and clothing, women and families support, health and wellness, school support, and recovery and new beginnings. It is open to everyone, member or not, Adventist or not. Full page: /center-of-hope"},
+{k:["counselling","counseling","counsellor","counselor","need someone to talk","marriage problems","family problems","grief","stress","anxiety","depression help"],a:"Yes, Center of Hope at Harare City Center SDA Church offers counselling and listening for marriage, family, grief, stress, anxiety, addiction and heavy hearts. It is private, confidential and judgement-free, and you do not need to be a member. Book through /contact or read more: /center-of-hope"},
+{k:["pray during the week","weekday prayer","prayer room","church closed","open during week","open weekdays","come and pray","place to pray"],a:"Yes. Center of Hope is HCCC open during the week when Sabbath services are not happening. It is a quiet weekday prayer room where you can come and pray, or be prayed for, before work, at lunch or on your way home. You can also send a request anytime: /prayer and see /center-of-hope"},
+{k:["youth employment","need a job","find work","cv help","write cv","interview preparation","job search","unemployed youth","skills training","computer skills"],a:"Center of Hope helps youth with employment and skills: CV writing, interview preparation, computer basics, job-search support, entrepreneurship guidance and mentorship. It is for young people looking for work or starting something of their own, member or not. Start here: /center-of-hope or /contact"},
+{k:["scripture union","su meeting","school bible study","college bible study","midweek bible study"],a:"Center of Hope hosts Scripture Union and Bible study for school and college youth, plus midweek Bible study, prophecy studies and free Bible lessons for anyone who wants to know God deeper. See /center-of-hope and /beliefs"},
+{k:["community help","food parcel","need food","need clothes","clothing help","help in crisis","visiting sick","elderly help"],a:"Center of Hope is HCCC serving the community in practical ways: food parcels, clothing, visiting the sick and elderly, and help in a crisis for members and non-members alike in Harare city centre. Ask for help: /contact or /center-of-hope"},
+{k:["volunteer center of hope","partner center of hope","donate center of hope","support center of hope","serve community"],a:"You can partner with Center of Hope by volunteering your time and skills, praying, or giving so HCCC can help more families with counselling, youth employment, prayer, food and community support. Partner here: /giving and /center-of-hope"}
+);KB.push(...EXTRA);export async function POST(req:Request){const {message}=await req.json();
 let botSettings:any={};try{await init();const rows:any=await sql()`SELECT value FROM content WHERE key='bot'`;botSettings=rows?.[0]?.value||{}}catch{}
 const low=(message||"").toLowerCase();
 try{const st:any=await sql()`SELECT value FROM content WHERE key='settings'`;const cfg=st?.[0]?.value||{};botSettings={...cfg,...botSettings};
@@ -125,5 +133,5 @@ if(liveQ){const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)re
 if(best&&score>=2.5&&!liveQ)return Response.json({reply:best.a});
 const ai=await askAI(message,await siteContext(),best?.a||"");if(ai)return Response.json({reply:ai});
 if(best)return Response.json({reply:best.a});
-return Response.json({reply:botSettings.botFallback||"I can answer about Adventism, Sabbath, beliefs, events, directions, leaders, sermons, news, ministries and giving. Or contact us: /contact"})}
+return Response.json({reply:botSettings.botFallback||"I can answer about Adventism, Sabbath, beliefs, events, directions, leaders, sermons, news, Center of Hope, ministries and giving. Or contact us: /contact"})}
 
