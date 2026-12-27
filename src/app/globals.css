@@ -54,3 +54,10 @@ header nav>div{z-index:999!important}
 
 /* HEADER WRAPPER NO CLIP */
 [data-loc="header"]{position:relative;z-index:1000;overflow:visible!important}
+
+/* NEWSLETTER LABELS READABLE */
+[data-loc="newsletter"]{color:#0a1f44!important}
+[data-loc="newsletter"] h2,[data-loc="newsletter"] p,[data-loc="newsletter"] label{color:#0a1f44!important;opacity:1!important}
+[data-loc="newsletter"] input,[data-loc="newsletter"] textarea{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important;opacity:1!important}
+[data-loc="newsletter"] input::placeholder,[data-loc="newsletter"] textarea::placeholder{color:#40506b!important;opacity:1!important}
+[data-loc="newsletter"] button{background:#c9a45c!important;color:#061633!important;border:2px solid #b8912f!important}
