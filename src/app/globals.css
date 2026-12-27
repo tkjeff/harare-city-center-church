@@ -41,3 +41,7 @@ main section{animation:fadeup .9s ease both}
 @keyframes botFlicker{0%,100%{background:#b8912f;box-shadow:0 0 0 0 rgba(201,164,92,.85),0 18px 40px rgba(0,0,0,.35)}50%{background:#c9a45c;box-shadow:0 0 0 14px rgba(201,164,92,0),0 0 34px rgba(201,164,92,.95)}}
 .bot-flicker{animation:botFlicker 1.15s ease-in-out infinite!important;transform:none!important}
 .bot-flicker:hover{transform:none!important;background:#8a6d1f}
+
+/* NAV BOXES WHITE GOLD */
+header nav a,header nav button{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important}
+header nav a[aria-current="page"]{background:#c9a45c!important;color:#061633!important}
