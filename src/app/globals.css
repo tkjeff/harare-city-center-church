@@ -51,3 +51,6 @@ header{z-index:100!important}
 header nav a[href],header nav button{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important}
 header nav a[href][aria-current="page"]{background:#c9a45c!important;color:#061633!important}
 header nav>div{z-index:999!important}
+
+/* HEADER WRAPPER NO CLIP */
+[data-loc="header"]{position:relative;z-index:1000;overflow:visible!important}

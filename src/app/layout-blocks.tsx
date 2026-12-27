@@ -19,7 +19,7 @@ export default function LayoutBlocks({header,footer,chatbot,sticky,children}:any
  const wrap=(id:string,d:number,node:any,plain=false)=><div key={id} data-loc={id} style={{order:ord(id,d),display:hid(id)?"none":undefined,...(plain?{}:shapeStyle(loc,page,id))}}>{node}</div>;
  const contentOrder=page==="home"?ord("hero",2):ord("content",2);
  return <div className="flex flex-col">
- {wrap("header",1,header)}
+ {wrap("header",1,header,true)}
  <div data-loc={page==="home"?undefined:"content"} style={{order:contentOrder,display:hid("content")?"none":page==="home"?"contents":undefined,...(page==="home"?{}:shapeStyle(loc,page,"content"))}}>{children}</div>
  {wrap("chatbot",90,chatbot,true)}
  {wrap("footer",91,footer)}
