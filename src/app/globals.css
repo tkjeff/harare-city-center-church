@@ -66,3 +66,13 @@ header nav>div{z-index:999!important}
 .about-read{filter:none!important;backdrop-filter:none!important}
 .about-read h2{margin:34px 0 10px;font-size:34px;line-height:1.15;font-weight:900;color:#0a1f44!important;opacity:1!important;text-shadow:none!important}
 .about-read p{margin:0 0 16px;font-size:19px;line-height:1.85;font-weight:550;color:#16283f!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+
+
+/* mobile full bleed */
+@media (max-width: 768px){
+  main section:first-child{margin:0!important;border-radius:0!important;border:none!important}
+  main section{padding-left:0!important;padding-right:0!important}
+  main [data-loc]{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;border-radius:0!important}
+  main .mx-auto{margin-left:0!important;margin-right:0!important;max-width:100%!important}
+  header > div, footer > div{max-width:100%!important;padding-left:12px!important;padding-right:12px!important}
+}
