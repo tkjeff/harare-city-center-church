@@ -29,7 +29,7 @@ export default function VisualEditor(){
  function setup(){
   const doc=frame.current?.contentDocument; if(!doc) return;
   const style=doc.createElement("style");
-  style.textContent="[data-edit]{cursor:pointer!important}[data-edit]:hover{outline:3px solid #c9a45c!important;outline-offset:3px}.ve-sel{outline:4px solid #f59e0b!important;outline-offset:3px}";
+  style.textContent="[data-edit]{cursor:pointer!important}[data-edit]:hover{outline:3px solid #c9a45c!important;outline-offset:3px}.ve-sel{outline:4px solid #c9a45c!important;outline-offset:3px}";
   doc.head.appendChild(style);
   doc.querySelectorAll("[data-edit]").forEach((el:any)=>{
    const key=el.getAttribute("data-edit");

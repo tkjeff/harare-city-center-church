@@ -18,7 +18,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
   if(getComputedStyle(el).position==="static")el.style.position="relative";
   const h=doc.createElement("div");h.dataset.corner="1";h.dataset.handle="1";h.textContent="?";
   h.title="Drag: shape roundness";
-  h.style.cssText="position:absolute;right:2px;bottom:2px;z-index:99999;background:#f59e0b;color:#fff;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.35)";
+  h.style.cssText="position:absolute;right:2px;bottom:2px;z-index:99999;background:#c9a45c;color:#fff;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:nwse-resize;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.35)";
   h.addEventListener("pointerdown",(e:any)=>{
    e.preventDefault();e.stopPropagation();
    const sx=e.clientX;const startR=Number(getVal("radius",id)??24);
@@ -74,7 +74,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
     e.preventDefault();e.stopPropagation();setSel(id);corner(doc,el,id);
     const startY=e.clientY;const startX=e.clientX;const baseOff=getVal("offset",id)||{x:0,y:0};let target="";let after=false;
     const line=doc.createElement("div");
-    line.style.cssText="position:fixed;left:0;right:0;height:6px;background:#f59e0b;z-index:99999;pointer-events:none;display:none";
+    line.style.cssText="position:fixed;left:0;right:0;height:6px;background:#c9a45c;z-index:99999;pointer-events:none;display:none";
     doc.body.appendChild(line);el.style.opacity=".7";
     const mm=(ev:any)=>{
      if(!ev.shiftKey)el.style.transform="translate("+(baseOff.x+ev.clientX-startX)+"px,"+(baseOff.y+ev.clientY-startY)+"px)";
@@ -110,7 +110,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
   smalls.forEach(({el,id}:any)=>{
    if(el.dataset.smallReady)return;el.dataset.smallReady="1";
    el.style.cursor="grab";
-   el.addEventListener("mouseover",(e:any)=>{e.stopPropagation();el.style.outline="3px solid #f59e0b";el.style.outlineOffset="2px"});
+   el.addEventListener("mouseover",(e:any)=>{e.stopPropagation();el.style.outline="3px solid #c9a45c";el.style.outlineOffset="2px"});
    el.addEventListener("mouseout",()=>{el.style.outline=""});
    el.addEventListener("click",(e:any)=>{e.preventDefault();e.stopPropagation()},true);
    el.addEventListener("pointerdown",(e:any)=>{
@@ -158,7 +158,7 @@ export default function LocationVisual({loc,setLoc,draftButtons}:any){
       setLoc((p:any)=>device==="mobile"?{...p,mobile:{...(p.mobile||{}),botPos:{left:Math.round(rr.left/doc.documentElement.clientWidth*1000)/10,top:Math.round(rr.top/doc.documentElement.clientHeight*1000)/10}}}:{...p,botPos:{left:Math.round(rr.left/doc.documentElement.clientWidth*1000)/10,top:Math.round(rr.top/doc.documentElement.clientHeight*1000)/10}});}};
     doc.addEventListener("pointermove",mm);doc.addEventListener("pointerup",mu);doc.addEventListener("pointercancel",mu);});}
   const sticky=doc.querySelector('[data-loc="sticky"] > nav') as any;
-  if(sticky&&!sticky.dataset.stickyReady){sticky.dataset.stickyReady="1";sticky.style.outline="3px dashed #f59e0b";
+  if(sticky&&!sticky.dataset.stickyReady){sticky.dataset.stickyReady="1";sticky.style.outline="3px dashed #c9a45c";
    sticky.addEventListener("pointerdown",(e:any)=>{
     if(e.target!==sticky)return;
     e.preventDefault();setSel("sticky");const sy=e.clientY;const base=Number((device==="mobile"?(loc.mobile?.stickyBottom??loc.stickyBottom):loc.stickyBottom)??12);
