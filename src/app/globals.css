@@ -61,3 +61,8 @@ header nav>div{z-index:999!important}
 [data-loc="newsletter"] input,[data-loc="newsletter"] textarea{background:#ffffff!important;color:#0a1f44!important;border:2px solid #b8912f!important;opacity:1!important}
 [data-loc="newsletter"] input::placeholder,[data-loc="newsletter"] textarea::placeholder{color:#40506b!important;opacity:1!important}
 [data-loc="newsletter"] button{background:#c9a45c!important;color:#061633!important;border:2px solid #b8912f!important}
+
+/* ABOUT READ SHARP */
+.about-read{filter:none!important;backdrop-filter:none!important}
+.about-read h2{margin:34px 0 10px;font-size:34px;line-height:1.15;font-weight:900;color:#0a1f44!important;opacity:1!important;text-shadow:none!important}
+.about-read p{margin:0 0 16px;font-size:19px;line-height:1.85;font-weight:550;color:#16283f!important;opacity:1!important;filter:none!important;text-shadow:none!important}
