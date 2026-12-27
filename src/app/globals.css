@@ -36,8 +36,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset;-webkit-text-f
 .motion-img{animation:kenburns 14s ease-in-out infinite alternate}
 @keyframes fadeup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 main section{animation:fadeup .9s ease both}
-@keyframes heroDrift{from{transform:scale(1.05) translateX(1.8%)}to{transform:scale(1.17) translateX(-2.6%)}}
-.hero-drift{animation:heroDrift 18s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1.08) translateX(2%)}to{transform:scale(1.2) translateX(-3%)}}
+.hero-drift{animation:heroDrift 22s ease-in-out infinite alternate!important;will-change:transform;transform-origin:center}
 @keyframes botFlicker{0%,100%{background:#b8912f;box-shadow:0 0 0 0 rgba(201,164,92,.85),0 18px 40px rgba(0,0,0,.35)}50%{background:#c9a45c;box-shadow:0 0 0 14px rgba(201,164,92,0),0 0 34px rgba(201,164,92,.95)}}
 .bot-flicker{animation:botFlicker 1.15s ease-in-out infinite!important;transform:none!important}
 .bot-flicker:hover{transform:none!important;background:#8a6d1f}
