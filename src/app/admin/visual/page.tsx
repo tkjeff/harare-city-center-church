@@ -58,7 +58,7 @@ export default function VisualEditor(){
    </div>
   </header>
   <div className="flex min-h-0 flex-1">
-   <div className="flex flex-1 justify-center overflow-auto bg-[#d1fae5] p-3">
+   <div className="flex flex-1 justify-center overflow-auto bg-[#f5ecd7] p-3">
     <iframe ref={frame} onLoad={setup} src="/" title="Harare City Center visual preview" className="h-full bg-white shadow-2xl transition-all" style={{width:device}}/>
    </div>
    <aside className="w-[340px] shrink-0 overflow-auto bg-white p-4 text-[#061633]">

@@ -57,10 +57,10 @@ main section{animation:fadeup .9s ease both}
 a,button{transition:all .25s ease}
 ::selection{background:#c9a45c;color:white}
 
-/* Adventist Assistant green flicker */
-@keyframes botflicker{0%,100%{background:#059669;box-shadow:0 0 0 0 rgba(16,185,129,.85),0 18px 40px rgba(0,0,0,.35);transform:scale(1)}50%{background:#10b981;box-shadow:0 0 0 14px rgba(16,185,129,0),0 0 34px rgba(16,185,129,.95);transform:scale(1.045)}}
+/* Adventist Assistant gold flicker */
+@keyframes botflicker{0%,100%{background:#b8912f;box-shadow:0 0 0 0 rgba(201,164,92,.85),0 18px 40px rgba(0,0,0,.35);transform:scale(1)}50%{background:#c9a45c;box-shadow:0 0 0 14px rgba(201,164,92,0),0 0 34px rgba(201,164,92,.95);transform:scale(1.045)}}
 .bot-flicker{animation:botflicker 1.15s ease-in-out infinite}
-.bot-flicker:hover{animation:none;background:#047857}
+.bot-flicker:hover{animation:none;background:#8a6d1f}
 
 /* Hero + header readability */
 header small{color:#e8cf9a!important}
@@ -69,13 +69,13 @@ main section:first-child{margin:0!important}
 
 /* SOUTHERON WHITE GREEN THEME */
 body{background:#ffffff!important}
-header{background:#ffffff!important;color:#061633!important;box-shadow:0 2px 18px rgba(21,128,61,.14)}
+header{background:#ffffff!important;color:#061633!important;box-shadow:0 2px 18px rgba(184,145,47,.14)}
 header a,header b{color:#061633!important} header small{color:#b8912f!important}
 main{background:linear-gradient(180deg,#ffffff,#ffffff)!important;color:#061633!important}
 main h1:not(.text-white),main h2:not(.text-white),main h3:not(.text-white){color:#061633!important}
 main .text-slate-600{color:#10294f!important}
 main .text-\[\#c9a45c\]{color:#b8912f!important}
-main .bg-white{box-shadow:0 14px 36px rgba(21,128,61,.14)}
+main .bg-white{box-shadow:0 14px 36px rgba(184,145,47,.14)}
 footer{background:#061633!important}
 
 /* ===== ADMIN DESIGN TOKENS: FULL CONTROL ===== */
@@ -104,7 +104,7 @@ button,a[class*="rounded-full"]{border-radius:var(--btn-radius)!important}
 [class~="rounded-xl"]{border-radius:var(--input-radius)!important}
 main img{border-radius:var(--image-radius)}
 main img.motion-img{border-radius:var(--image-radius)!important}
-main .bg-white{box-shadow:0 var(--shadow) calc(var(--shadow)*2.5) rgba(21,128,61,.16)!important}
+main .bg-white{box-shadow:0 var(--shadow) calc(var(--shadow)*2.5) rgba(184,145,47,.16)!important}
 
 /* glass-all-pages */
 body{background:linear-gradient(rgba(240,253,244,.88),rgba(240,253,244,.94)),url("/hero.jpg") center/cover fixed}
@@ -124,15 +124,15 @@ footer [class*="rounded-3xl"],footer [class*="rounded-2xl"]{
 /* bot-no-vibrate */
 .bot-flicker{animation:botGlow 2.4s ease-in-out infinite!important;transform:none!important}
 .bot-flicker:hover{transform:none!important}
-@keyframes botGlow{0%,100%{box-shadow:0 10px 30px rgba(21,128,61,.35)}50%{box-shadow:0 10px 42px rgba(34,197,94,.75)}}
+@keyframes botGlow{0%,100%{box-shadow:0 10px 30px rgba(184,145,47,.35)}50%{box-shadow:0 10px 42px rgba(201,164,92,.75)}}
 [data-loc="chatbot"] *{transform:none}
 [data-loc="chatbot"] button:hover{transform:none!important}
 
 /* bot-flicker-continuous */
 .bot-flicker{animation:botFlicker 1s ease-in-out infinite!important;transform:none!important}
 @keyframes botFlicker{
- 0%,100%{background:#b8912f;filter:brightness(1);box-shadow:0 0 0 0 rgba(34,197,94,.75),0 10px 30px rgba(21,128,61,.4)}
- 50%{background:#c9a45c;filter:brightness(1.35);box-shadow:0 0 0 12px rgba(34,197,94,0),0 10px 42px rgba(34,197,94,.85)}}
+ 0%,100%{background:#b8912f;filter:brightness(1);box-shadow:0 0 0 0 rgba(201,164,92,.75),0 10px 30px rgba(184,145,47,.4)}
+ 50%{background:#c9a45c;filter:brightness(1.35);box-shadow:0 0 0 12px rgba(201,164,92,0),0 10px 42px rgba(201,164,92,.85)}}
 
 /* hero slow movement */
 .hero-bg-motion{animation:heroDrift 18s ease-in-out infinite alternate;will-change:transform}
