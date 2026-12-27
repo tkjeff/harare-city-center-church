@@ -1,8 +1,8 @@
 "use client";import {usePathname} from "next/navigation";import {useState} from "react";import {useSettings} from "./site-settings";
-const DEF=[["About Us","/churches"],["Plan Your Visit","/visit"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Center of Hope","/center-of-hope"],["Leadership","/leadership"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Giving","/giving"],["Prayer","/prayer"],["Contact","/contact"]];
+const DEF=[["Center of Hope","/center-of-hope"],["About Us","/churches"],["Plan Your Visit","/visit"],["Our Beliefs","/beliefs"],["Ministries","/departments"],["Leadership","/leadership"],["Sermons","/resources"],["Events","/events"],["News","/blog"],["Giving","/giving"],["Prayer","/prayer"],["Contact","/contact"]];
 export default function Nav(){const s=useSettings();const path=usePathname();const [open,setOpen]=useState(false);
 const links=s.menuLinks?String(s.menuLinks).split("\n").map((l:string)=>l.split("|").map(x=>x.trim())).filter((l:any)=>l[0]&&l[1]):DEF;
-const forceCenterOfHope:any=links.some((l:any)=>l[1]==="/center-of-hope")?links:[...links.slice(0,4),["Center of Hope","/center-of-hope"],...links.slice(4)];const size=Number(s.navSize||15),style=s.navStyle||"pill";
+const forceCenterOfHope:any=[["Center of Hope","/center-of-hope"],...links.filter((l:any)=>l[1]!=="/center-of-hope")];const size=Number(s.navSize||15),style=s.navStyle||"pill";
 const btn=(active:boolean)=>"rounded-full border-2 px-4 py-2.5 font-black tracking-wide transition sm:px-6 sm:py-3 "+(active?"shadow-md":"");
 const btnStyle=(active:boolean):any=>({fontSize:size,color:active?"#061633":"#0a1f44",background:active?"#c9a45c":"#ffffff",borderColor:"#b8912f"});
 return <nav className="relative flex items-center gap-2" style={{fontSize:size}}>
