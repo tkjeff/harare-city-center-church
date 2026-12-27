@@ -13,22 +13,22 @@ export default function AllBlocks(){
  const match=(t:string)=>t.toLowerCase().includes(q.toLowerCase());
  return <div className="mt-6 rounded-3xl bg-white p-6 shadow-sm">
   <p className="font-bold text-slate-600">Every statement and picture block on all pages, prefilled with what website shows now. Change it, Save Draft, Publish Live.</p>
-  <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search blocks..." className="mt-4 w-full rounded-xl border border-emerald-200 px-4 py-3 font-bold"/>
+  <input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search blocks..." className="mt-4 w-full rounded-xl border border-amber-200 px-4 py-3 font-bold"/>
   {Object.keys(G).map(page=><div key={page} className="mt-8">
-   <h3 className="text-2xl font-black text-[#14532d]">{page}</h3>
+   <h3 className="text-2xl font-black text-[#0a1f44]">{page}</h3>
    <div className="mt-3 grid gap-3 md:grid-cols-2">{G[page].filter(match).map((t:string)=>
-    <label key={t} className="block rounded-2xl bg-emerald-50 p-3"><span className="text-xs font-black tracking-wide text-slate-500">SHOWING NOW: {t}</span>
-     <input value={cfg.textOverrides?.[t]??t} onChange={e=>setT(t,e.target.value)} className="mt-1 w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 font-bold"/></label>)}</div></div>)}
-  <h3 className="mt-10 text-2xl font-black text-[#14532d]">All Pictures</h3>
+    <label key={t} className="block rounded-2xl bg-white p-3"><span className="text-xs font-black tracking-wide text-slate-500">SHOWING NOW: {t}</span>
+     <input value={cfg.textOverrides?.[t]??t} onChange={e=>setT(t,e.target.value)} className="mt-1 w-full rounded-lg border border-amber-200 bg-white px-3 py-2 font-bold"/></label>)}</div></div>)}
+  <h3 className="mt-10 text-2xl font-black text-[#0a1f44]">All Pictures</h3>
   <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{IMGS.filter(match).map((src:string)=>
-   <div key={src} className="rounded-2xl bg-emerald-50 p-3">
+   <div key={src} className="rounded-2xl bg-white p-3">
     <img src={cfg.imageOverrides?.[src]||src} alt="" className="h-36 w-full rounded-xl object-cover"/>
     <p className="mt-2 break-all text-xs font-black text-slate-500">{src}</p>
-    <input value={cfg.imageOverrides?.[src]&&!String(cfg.imageOverrides[src]).startsWith("data:")?cfg.imageOverrides[src]:src} onChange={e=>setI(src,e.target.value)} className="mt-1 w-full rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-bold"/>
+    <input value={cfg.imageOverrides?.[src]&&!String(cfg.imageOverrides[src]).startsWith("data:")?cfg.imageOverrides[src]:src} onChange={e=>setI(src,e.target.value)} className="mt-1 w-full rounded-lg border border-amber-200 bg-white px-3 py-2 text-sm font-bold"/>
     <input type="file" accept="image/*" onChange={e=>upload(src,e.target.files?.[0])} className="mt-2 w-full text-sm font-bold"/></div>)}</div>
   <div className="sticky bottom-4 mt-8 flex gap-2 rounded-full bg-white/90 p-2 shadow-2xl backdrop-blur">
    <button onClick={()=>save("draft")} className="rounded-full bg-slate-800 px-6 py-3 font-black text-white">Save Draft</button>
-   <button onClick={()=>save("publish")} className="rounded-full bg-[#15803d] px-6 py-3 font-black text-white">Publish Live</button></div>
+   <button onClick={()=>save("publish")} className="rounded-full bg-[#b8912f] px-6 py-3 font-black text-white">Publish Live</button></div>
  </div>;
 }
 

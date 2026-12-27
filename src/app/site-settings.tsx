@@ -13,9 +13,9 @@ export function FooterInfo(){const s=useSettings();return <>
 <p className="mt-4 leading-relaxed">{s.footerText||"A global church, a local family, sharing the everlasting gospel."}</p></div>
 <div><b className="text-white">Worship Service Times</b><p className="mt-3 whitespace-pre-line leading-loose">{s.serviceTimes||"Sabbath School: 9:00 AM\nDivine Worship: 11:00 AM\nPrayer Meeting: Wed 6:00 PM"}</p></div>
 <div><b className="text-white">Our Address</b><p className="mt-3 whitespace-pre-line leading-loose">{[s.address||"Harare City Center, Harare, Zimbabwe",s.phone,s.email||"harare-city-centersda@example.com"].filter(Boolean).join("\n")}</p>
-{s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#22c55e] px-6 py-3 font-black text-[#052e16]">WhatsApp Church</a>}</div></>}
+{s.whatsapp&&<a target="_blank" href={"https://wa.me/"+String(s.whatsapp).replace(/\D/g,"")} className="mt-4 inline-block rounded-full bg-[#c9a45c] px-6 py-3 font-black text-[#061633]">WhatsApp Church</a>}</div></>}
 
-export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:s.darkColor||"#061633"}} className="text-emerald-100">{children}</footer>}
+export function FooterWrap({children}:any){const s=useSettings();return <footer style={{background:s.darkColor||"#061633"}} className="text-amber-100">{children}</footer>}
 
 export function DesignVars(){const s=useSettings();useEffect(()=>{const r=document.documentElement.style;
 r.setProperty("--primary",s.primaryColor||"#c9a45c");r.setProperty("--dark",s.darkColor||"#061633");

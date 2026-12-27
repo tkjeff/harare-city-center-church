@@ -11,12 +11,12 @@ async function pick(file:File){
  onChange(c.toDataURL("image/jpeg",0.82));URL.revokeObjectURL(url)};
  img.src=url}
 const isVideo=value&&(String(value).startsWith("data:video")||/\.(mp4|webm|mov)(\?|$)/i.test(value));
-return <div className="block"><span className="text-sm font-black text-[#14532d]">{label}</span>
-<label className="mt-1 flex cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50 p-5 text-center font-black text-[#14532d] hover:bg-emerald-100">
+return <div className="block"><span className="text-sm font-black text-[#0a1f44]">{label}</span>
+<label className="mt-1 flex cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-amber-300 bg-white p-5 text-center font-black text-[#0a1f44] hover:bg-amber-100">
 {video?"Upload Video or Image":"Upload Image from Phone / Laptop"}
 <input type="file" accept={video?"image/*,video/*":"image/*"} className="hidden" onChange={e=>e.target.files?.[0]&&pick(e.target.files[0])}/></label>
 {value&&!isVideo&&<img src={value} alt="" className="mt-3 h-44 w-full rounded-2xl object-cover"/>}
 {value&&isVideo&&<video src={value} controls className="mt-3 h-44 w-full rounded-2xl bg-black object-cover"/>}
-<input value={value&&String(value).startsWith("data:")?"":value||""} placeholder="Or paste image / YouTube link" onChange={e=>onChange(e.target.value)} className="mt-2 w-full rounded-xl border border-emerald-200 p-3"/>
+<input value={value&&String(value).startsWith("data:")?"":value||""} placeholder="Or paste image / YouTube link" onChange={e=>onChange(e.target.value)} className="mt-2 w-full rounded-xl border border-amber-200 p-3"/>
 {value&&<button type="button" onClick={()=>onChange("")} className="mt-2 rounded-full bg-red-100 px-4 py-2 text-sm font-black text-red-700">Remove Media</button>}
 </div>}
