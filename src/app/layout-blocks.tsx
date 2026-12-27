@@ -14,7 +14,7 @@ export default function LayoutBlocks({header,footer,chatbot,sticky,children}:any
  const [loc,setLoc]=useState<any>(null);
  useEffect(()=>{fetch("/api/public").then(r=>r.json()).then(j=>setLoc(j.content?.find((x:any)=>x.key==="location")?.value||{})).catch(()=>setLoc({}))},[]);
  const list:string[]=loc?.pages?.[page]||["header","content","chatbot","footer","sticky"];
- const ord=(id:string,d:number)=>{const i=list.indexOf(id);return i<0?d:i+1};
+ const ord=(id:string,d:number)=>{if(id==="footer")return 80;if(id==="chatbot")return 90;if(id==="sticky")return 91;if(id==="header")return 0;const i=list.indexOf(id);return i<0?d:i+1};
  const hid=(id:string)=>loc?.hidden?.[page+":"+id]==="yes";
  const wrap=(id:string,d:number,node:any,plain=false)=><div key={id} data-loc={id} style={{order:ord(id,d),display:hid(id)?"none":undefined,...(plain?{}:shapeStyle(loc,page,id))}}>{node}</div>;
  const contentOrder=page==="home"?ord("hero",2):ord("content",2);
