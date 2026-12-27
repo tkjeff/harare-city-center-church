@@ -5,7 +5,7 @@ body{margin:0;background:#061633;color:#ffffff;font-family:var(--body-font,Arial
 h1,h2,.serif{font-family:var(--heading-font,Georgia),"Times New Roman",serif}
 ::selection{background:#c9a45c;color:#061633}
 header{background:linear-gradient(to bottom,rgba(6,22,51,.96),rgba(6,22,51,.82))!important;color:#fff!important;border-bottom:1px solid rgba(201,164,92,.45);backdrop-filter:blur(16px)}
-header a,header b{color:#fff!important}header small{color:#e8cf9a!important}
+header a:not([href="/login"]),header b{color:#fff!important}header a[href="/login"]{color:#8a6d1f!important;background:#ffffff!important;border-color:#b8912f!important}header small{color:#e8cf9a!important}
 main{background:linear-gradient(180deg,#081c3a,#061633)!important;color:#fff!important}
 main h1,main h2,main h3{color:#fff}
 main .text-slate-500,main .text-slate-600{color:#e8cf9a!important}
